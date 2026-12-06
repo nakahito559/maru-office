@@ -725,7 +725,7 @@
     var on = !save.sound;
     var a = $('#btn-sound');
     var b = $('#btn-sound-title');
-    if (a) { a.setAttribute('aria-pressed', on ? 'false' : 'true'); a.textContent = on ? '♪̸' : '♪'; }
+    if (a) { a.setAttribute('aria-pressed', on ? 'false' : 'true'); a.textContent = '♪'; }
     if (b) {
       b.setAttribute('aria-pressed', on ? 'false' : 'true');
       b.textContent = on ? '♪ Sound Off' : '♪ Sound On';
