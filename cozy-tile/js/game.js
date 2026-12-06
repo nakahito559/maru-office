@@ -28,6 +28,7 @@
     score: 0,
     combo: 0,
     maxCombo: 0,
+    idlePicks: 0,
     boosters: { undo: 0, remove3: 0, shuffle: 0 },
     undoStack: [],
     busy: false,
@@ -144,6 +145,7 @@
     S.score = 0;
     S.combo = 0;
     S.maxCombo = 0;
+    S.idlePicks = 0;
     S.undoStack = [];
     S.busy = false;
     S.over = false;
@@ -435,13 +437,19 @@
     CTSound.pick();
     setTimeout(function () { CTSound.place(); }, 120);
 
-    await wait(230);
+    await wait(200);
 
     var arriving = document.querySelector('.tray-tile.arriving');
     if (arriving) { arriving.classList.remove('arriving'); }
 
     var matched = await settle();
-    if (!matched) { S.combo = 0; updateHUD(); }
+    if (matched) {
+      S.idlePicks = 0;
+    } else {
+      S.idlePicks++;
+      if (S.idlePicks >= 3) { S.combo = 0; }
+      updateHUD();
+    }
 
     S.busy = false;
     evaluateState();
@@ -503,12 +511,12 @@
     if (S.combo >= 2) { showComboBurst(S.combo, cx, cy - 34); }
 
     updateHUD();
-    await wait(240);
+    await wait(200);
 
     S.tray = S.tray.filter(function (_, i) { return idxs.indexOf(i) === -1; });
     renderTray();
     updateHUD();
-    await wait(90);
+    await wait(70);
   }
 
   function showFloat(text, x, y) {

@@ -669,7 +669,7 @@ button { font-family: inherit; color: inherit; }
   position: fixed;
   z-index: 60;
   pointer-events: none;
-  transition: transform .26s cubic-bezier(.25,.85,.35,1), opacity .26s ease;
+  transition: transform .22s cubic-bezier(.25,.85,.35,1), opacity .22s ease;
   transform: translate(0, 0) scale(1);
   will-change: transform;
 }
