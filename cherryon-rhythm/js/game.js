@@ -275,7 +275,7 @@
     G.song = song;
     G.diff = diff;
     G.chart = song.charts[diff];
-    G.approach = 2.4 / settings.speed;
+    G.approach = 1.9 / settings.speed;
     prepareBackdrop(song);
 
     G.chart.forEach(([ms, lane]) => {
@@ -1144,7 +1144,7 @@
   $("#range-speed").addEventListener("input", (e) => {
     settings.speed = parseFloat(e.target.value);
     $("#val-speed").textContent = settings.speed.toFixed(1) + "x";
-    if (G.running) G.approach = 2.4 / settings.speed;
+    if (G.running) G.approach = 1.9 / settings.speed;
   });
   $("#range-offset").addEventListener("input", (e) => {
     settings.offset = parseInt(e.target.value, 10);
