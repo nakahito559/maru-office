@@ -239,7 +239,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 /* ---------- responsive ---------- */
 @media (max-width:760px){
-  .select-body{flex-direction:column;gap:6px;overflow-y:auto;padding-bottom:2px;justify-content:flex-start}
+  .select-body{flex-direction:column;gap:6px;overflow-y:auto;padding-bottom:2px;justify-content:flex-start;justify-content:safe center}
   .song-list{flex:none;overflow:visible}
   .song-card{padding:8px;border-radius:16px}
   .song-art{width:54px;height:54px}
@@ -258,6 +258,29 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .topbar{padding:calc(12px + var(--safe-t)) 26px 8px}
   .promo{padding:10px 26px calc(12px + var(--safe-b))}
 }
+@media (max-height:720px) and (orientation:portrait){
+  .topbar{padding:calc(6px + var(--safe-t)) 12px 6px}
+  .song-card{padding:6px;gap:9px;border-radius:14px}
+  .song-art{width:44px;height:44px;border-radius:10px}
+  .song-name{font-size:13px}
+  .song-sub{font-size:10px;margin-top:1px}
+  .song-badges{margin-top:4px}
+  .badge{font-size:9px;padding:2px 6px}
+  .detail{margin-top:6px;gap:7px}
+  .detail-titles h2{font-size:18px}
+  .detail-titles p{font-size:11px}
+  .diff-tab{padding:8px 4px;font-size:10px}
+  .diff-tab small{font-size:8px}
+  .best-panel{padding:8px 12px}
+  .best-rank{width:40px;height:40px;font-size:20px;border-radius:11px}
+  .best-score{font-size:14px}
+  .best-sub{font-size:10px}
+  #btn-play{padding:13px}
+  .howto{display:none}
+  .promo{padding:4px 10px calc(6px + var(--safe-b));font-size:8px;gap:6px}
+  .promo-link{padding:3px 8px}
+}
+
 @media (max-height:560px) and (orientation:landscape){
   .detail{gap:8px}
   .detail-titles h2{font-size:18px}
