@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120320">
+<meta name="description" content="CHERRY ON: RHYTHM STAGE — a 4-lane K-POP rhythm game with First Love, CHERRY BOMB! and VELVET SECRET.">
+<title>CHERRY ON: RHYTHM STAGE</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍒</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= TITLE ================= -->
+  <section id="screen-title" class="screen is-active">
+    <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="title-inner">
+      <div class="brand-row"><span class="brand-dot"></span>CHERRY ON<span class="brand-dot"></span></div>
+      <h1 class="logo"><span class="logo-line">CHERRY</span><span class="logo-line logo-on">ON</span></h1>
+      <p class="logo-sub">RHYTHM STAGE</p>
+      <p class="tagline">4-LANE K-POP RHYTHM · 3 TRACKS</p>
+      <button id="btn-start" class="btn btn-primary btn-wide">TAP TO START</button>
+      <p class="hint">Tap the lanes · <b>D F J K</b> on keyboard</p>
+    </div>
+    <footer class="title-foot">
+      <span>© 2026 SoonStudio</span>
+      <span class="dot-sep">·</span>
+      <a href="https://www.aimchart.co.kr/creator/96f3341f-38e1-4a66-bb1c-5c323fb3cf4b" target="_blank" rel="noopener">AiM Chart</a>
+      <span class="dot-sep">·</span>
+      <a href="https://www.youtube.com/@%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8%EB%AE%A4%EC%A7%81Plug-inMusic" target="_blank" rel="noopener">YouTube</a>
+    </footer>
+  </section>
+
+  <!-- ================= SONG SELECT ================= -->
+  <section id="screen-select" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-select-back" aria-label="Back">‹</button>
+      <div class="topbar-title">SELECT STAGE</div>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <div class="select-body">
+      <div class="song-list" id="song-list"><!-- cards injected --></div>
+
+      <div class="detail">
+        <div class="detail-head">
+          <div class="detail-titles">
+            <h2 id="detail-title">—</h2>
+            <p id="detail-sub">—</p>
+          </div>
+          <div class="detail-meta"><span id="detail-bpm">—</span><small>BPM</small></div>
+        </div>
+
+        <div class="diff-tabs" role="tablist">
+          <button class="diff-tab is-active" data-diff="normal" role="tab">NORMAL</button>
+          <button class="diff-tab" data-diff="hard" role="tab">HARD</button>
+        </div>
+
+        <div class="best-panel" id="best-panel">
+          <div class="best-rank" id="best-rank">—</div>
+          <div class="best-info">
+            <div class="best-score" id="best-score">NO RECORD</div>
+            <div class="best-sub" id="best-sub">Play to set your first score</div>
+          </div>
+        </div>
+
+        <button id="btn-play" class="btn btn-primary btn-wide">PLAY</button>
+
+        <div class="howto">
+          <div class="howto-item"><b>TAP</b><span>4 lanes</span></div>
+          <div class="howto-item"><b>D F J K</b><span>keyboard</span></div>
+          <div class="howto-item"><b>&plusmn;45 ms</b><span>PERFECT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="promo">
+      <span class="promo-label">OFFICIAL CHERRY ON</span>
+      <a class="promo-link" href="https://www.aimchart.co.kr/creator/96f3341f-38e1-4a66-bb1c-5c323fb3cf4b" target="_blank" rel="noopener">AiM CHART ↗</a>
+      <a class="promo-link" href="https://www.youtube.com/@%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8%EB%AE%A4%EC%A7%81Plug-inMusic" target="_blank" rel="noopener">YOUTUBE ↗</a>
+    </footer>
+  </section>
+
+  <!-- ================= PLAY ================= -->
+  <section id="screen-play" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div class="play-hud">
+      <button class="icon-btn hud-pause" id="btn-pause" aria-label="Pause">❚❚</button>
+      <div class="hud-song">
+        <span id="play-title">—</span>
+        <span class="hud-diff" id="play-diff">NORMAL</span>
+      </div>
+      <div class="hud-right"><span id="play-score">0</span><span id="play-acc">100.00%</span></div>
+    </div>
+    <div class="ready" id="ready"><span id="ready-text">GET READY</span></div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-kicker" id="res-kicker">STAGE CLEAR</div>
+      <div class="rank-badge" id="res-rank">S</div>
+      <div class="res-song" id="res-song">—</div>
+      <div class="res-score-wrap">
+        <div class="res-score" id="res-score">0</div>
+        <div class="res-score-label">SCORE</div>
+      </div>
+      <div class="res-acc" id="res-acc">ACCURACY 100.00%</div>
+      <div class="res-grid">
+        <div class="res-cell"><b id="res-perfect">0</b><span>PERFECT</span></div>
+        <div class="res-cell"><b id="res-great">0</b><span>GREAT</span></div>
+        <div class="res-cell"><b id="res-good">0</b><span>GOOD</span></div>
+        <div class="res-cell"><b id="res-miss">0</b><span>MISS</span></div>
+        <div class="res-cell wide"><b id="res-combo">0</b><span>MAX COMBO</span></div>
+      </div>
+      <div class="best-flag" id="res-best">NEW BEST!</div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-back">SONG SELECT</button>
+        <button class="btn btn-primary" id="btn-retry">RETRY</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAUSE ================= -->
+  <div class="overlay" id="overlay-pause">
+    <div class="panel">
+      <h3>PAUSED</h3>
+      <button class="btn btn-primary btn-wide" id="btn-resume">RESUME</button>
+      <button class="btn btn-ghost btn-wide" id="btn-pause-restart">RESTART</button>
+      <button class="btn btn-ghost btn-wide" id="btn-pause-settings">SETTINGS</button>
+      <button class="btn btn-ghost btn-wide" id="btn-quit">QUIT TO SELECT</button>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div class="overlay" id="overlay-settings">
+    <div class="panel">
+      <h3>SETTINGS</h3>
+
+      <label class="setting">
+        <div class="setting-top"><span>NOTE SPEED</span><b id="val-speed">1.0x</b></div>
+        <input type="range" id="range-speed" min="1" max="2" step="0.1" value="1">
+      </label>
+
+      <label class="setting">
+        <div class="setting-top"><span>SYNC OFFSET</span><b id="val-offset">0 ms</b></div>
+        <input type="range" id="range-offset" min="-100" max="100" step="5" value="0">
+        <small class="setting-help">Raise if your taps register early, lower if late.</small>
+      </label>
+
+      <label class="setting setting-row">
+        <span>HIT SOUND</span>
+        <button class="switch is-on" id="toggle-sfx" aria-pressed="true"><i></i></button>
+      </label>
+
+      <button class="btn btn-primary btn-wide" id="btn-settings-close">DONE</button>
+    </div>
+  </div>
+
+</div>
+<script src="js/charts.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
