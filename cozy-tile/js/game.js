@@ -499,7 +499,8 @@
 
     var slots = $('#tray').children;
     idxs.forEach(function (i) {
-      if (slots[i]) { slots[i].classList.add('trio'); }
+      var el = slots[i] ? slots[i].firstElementChild : null;
+      if (el) { el.classList.add('popping'); }
     });
 
     CTSound.match(S.combo);
