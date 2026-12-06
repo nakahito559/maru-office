@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fdf4e7">
+<title>COZY TILE: CAFE MATCH</title>
+<meta name="description" content="A cozy triple-tile matching puzzle. Stack the layers, fill the tray, and pop three of a kind in a warm little cafe.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf4e7'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23f9aebd' stroke='%23a9743a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fdf4e7' stroke='%23a9743a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen is-active">
+    <div class="title-inner">
+      <div class="logo-tiles" aria-hidden="true">
+        <div class="logo-tile lt-1"></div>
+        <div class="logo-tile lt-2"></div>
+        <div class="logo-tile lt-3"></div>
+      </div>
+      <h1 class="logo"><span>COZY</span> <em>TILE</em></h1>
+      <p class="logo-sub">CAFE MATCH</p>
+      <p class="tagline">Tap a tile · fill the tray · match three</p>
+
+      <div class="title-actions">
+        <button class="btn btn-primary" id="btn-play">
+          <span>Play</span>
+          <small id="title-resume-note"></small>
+        </button>
+        <button class="btn btn-ghost" id="btn-stages">Select Stage</button>
+      </div>
+
+      <div class="title-links">
+        <button class="chip" id="btn-sound-title" aria-pressed="true">♪ Sound On</button>
+        <button class="chip" id="btn-help">? How to play</button>
+      </div>
+      <p class="title-foot">Made with warm coffee &amp; 12 tiny pastries</p>
+    </div>
+  </section>
+
+  <!-- ============ STAGE SELECT ============ -->
+  <section id="screen-stages" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-stages-back" aria-label="Back">‹</button>
+      <div class="topbar-title">Stages</div>
+      <div class="icon-btn ghost-slot" aria-hidden="true"></div>
+    </header>
+    <div class="stage-scroll">
+      <div class="stage-grid" id="stage-grid"></div>
+      <button class="endless-card" id="btn-endless">
+        <span class="endless-emoji">∞</span>
+        <span class="endless-text"><b>Endless Run</b><small>Keep going past stage 12</small></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen">
+    <header class="topbar game-topbar">
+      <button class="icon-btn" id="btn-game-back" aria-label="Back to menu">‹</button>
+      <div class="topbar-title">
+        <span class="stage-label">STAGE</span> <b id="stage-num">1</b>
+      </div>
+      <button class="icon-btn" id="btn-sound" aria-label="Toggle sound" aria-pressed="true">♪</button>
+    </header>
+
+    <div class="statbar">
+      <div class="pill score-pill"><span>SCORE</span><b id="score">0</b></div>
+      <div class="pill left-pill"><span>TILES</span><b id="tiles-left">0</b></div>
+      <div class="combo-chip" id="combo-chip">COMBO ×<b id="combo">1</b></div>
+    </div>
+
+    <div id="board-wrap">
+      <div id="board-mat"></div>
+      <div id="board"></div>
+      <div id="board-empty-note" class="board-note"></div>
+    </div>
+
+    <div id="pocket-row" class="pocket-row">
+      <span class="pocket-label">POCKET</span>
+      <div id="pocket" class="pocket"></div>
+      <span class="pocket-hint">tap to take back</span>
+    </div>
+
+    <div id="tray-wrap">
+      <div id="tray" class="tray"></div>
+    </div>
+
+    <footer class="boosters" id="boosters">
+      <button class="booster" id="btn-undo" data-kind="undo">
+        <span class="booster-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7a8 8 0 1 1-1 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="booster-name">Undo</span>
+        <span class="booster-count" id="count-undo">0</span>
+      </button>
+      <button class="booster" id="btn-remove3" data-kind="remove3">
+        <span class="booster-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="2" fill="currentColor" opacity=".55"/><rect x="3" y="13" width="7" height="7" rx="2" fill="currentColor" opacity=".55"/><path d="M14 7.5h7M14 16.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 4v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+        </span>
+        <span class="booster-name">Pocket</span>
+        <span class="booster-count" id="count-remove3">0</span>
+      </button>
+      <button class="booster" id="btn-shuffle" data-kind="shuffle">
+        <span class="booster-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M17 7h3v3M4 17h3L17 7h3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="booster-name">Shuffle</span>
+        <span class="booster-count" id="count-shuffle">0</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div id="overlay-win" class="overlay" hidden>
+    <div class="panel">
+      <div class="panel-badge">☕</div>
+      <h2>Stage Clear!</h2>
+      <div class="stars" id="win-stars"><i>★</i><i>★</i><i>★</i></div>
+      <p class="panel-line">Score <b id="win-score">0</b></p>
+      <p class="panel-line small" id="win-extra"></p>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-next">Next Stage</button>
+        <button class="btn btn-ghost" id="btn-replay">Replay</button>
+        <button class="btn btn-text" id="btn-win-menu">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-lose" class="overlay" hidden>
+    <div class="panel">
+      <div class="panel-badge">🫖</div>
+      <h2>The tray is full</h2>
+      <p class="panel-line small">Clear space with a booster, or try the stage again.</p>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-lose-undo">Undo move</button>
+        <button class="btn btn-primary" id="btn-lose-remove3">Use Pocket</button>
+        <button class="btn btn-ghost" id="btn-lose-retry">Retry</button>
+        <button class="btn btn-text" id="btn-lose-menu">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-help" class="overlay" hidden>
+    <div class="panel panel-help">
+      <h2>How to play</h2>
+      <ul class="help-list">
+        <li><b>Tap</b> a bright tile to send it to the <b>7-slot tray</b>.</li>
+        <li>Three of the same treat in the tray <b>pop</b> away and score points.</li>
+        <li>Dimmed tiles are <b>covered</b> by the layer above — clear that layer first.</li>
+        <li>If all 7 slots fill with no match, the round ends. Use a booster to escape.</li>
+        <li><b>Undo</b> rewinds your last tile. <b>Pocket</b> parks up to 3 tray tiles. <b>Shuffle</b> re-deals the board icons.</li>
+        <li>Clear the whole board to finish the stage. Every stage can be cleared — the tile counts always come in threes.</li>
+      </ul>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-help-close">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
