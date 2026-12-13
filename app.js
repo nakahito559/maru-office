@@ -73,7 +73,7 @@
     state.data = data;
     document.title = '마루 비서실';
 
-    $('subtitle').textContent = data.subtitle || '순스튜디오 본부 · 5개 파트 가동 중';
+    $('subtitle').textContent = data.subtitle || '순스튜디오 본부 · 7개 파트 가동 중';
     $('headline').textContent = data.headline || '';
     $('hint').textContent = data.hint || '';
     $('liveTime').textContent = fmtTime(data.updatedAt);

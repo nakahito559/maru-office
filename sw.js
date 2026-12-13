@@ -2,7 +2,7 @@
    - data/status.json : network-first (항상 최신, 실패하면 캐시)
    - 정적 파일        : cache-first (offline/instant)
 */
-var VERSION = 'maru-office-v1';
+var VERSION = 'maru-office-v2';
 var STATIC_CACHE = VERSION + '-static';
 var DATA_CACHE = VERSION + '-data';
 var PRECACHE = [
