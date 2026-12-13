@@ -165,6 +165,8 @@
 
   function renderSchedule(list) {
     var wrap = $('scheduleList');
+    var hint = $('scheduleHint');
+    if (hint) hint.textContent = '매일 자동으로 돌아가는 ' + list.length + '개 스케줄';
     if (!list.length) { wrap.innerHTML = '<p class="loading">표시할 스케줄이 없어요.</p>'; return; }
     wrap.innerHTML = list.map(function (s) {
       return '<article class="card sched">' +
