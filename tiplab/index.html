@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1분 꿀팁 연구소 · 링크 모음</title>
+<meta name="description" content="생활·디지털·절약 꿀팁과 검증된 추천템/디지털 템플릿 모음. 번호(#D1, #A13)로 바로 찾아 누르는 링크 모음."""
+<meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="1분 꿀팁 연구소 · 링크 모음">
+<meta property="og:description" content="생활·디지털·절약 꿀팁과 검증된 추천템/디지털 템플릿 모음 — 번호로 바로 찾아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🔬</div>
+      <div class="brand-text">
+        <h1 id="site-name">1분 꿀팁 연구소</h1>
+        <p class="handle" id="site-handle">@1min_tiplab_kr</p>
+      </div>
+    </div>
+    <p class="tagline" id="tagline">생활·디지털·절약 꿀팁과 검증된 추천템/디지털 템플릿 모음</p>
+    <aside class="disclosure" aria-label="제휴 대가성 고지">
+      <span class="disclosure-label">제휴 고지</span>
+      <p id="disclosure">일부 링크는 제휴(알리익스프레스·네이버 쇼핑 커넥트 등) 활동의 일환으로, 구매 시 소정의 수수료를 제공받을 수 있습니다.</p>
+    </aside>
+  </header>
+
+  <button type="button" class="promo" id="promo" hidden></button>
+
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="번호로 찾기 (예: D1, A13)" aria-label="번호 또는 상품명 검색">
+      <button id="clear" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="카테고리 필터"></nav>
+  </div>
+
+  <main id="list" class="list"></main>
+
+  <footer class="footer">
+    <p id="updated">최종 업데이트 2027-01-02</p>
+    <p class="fineprint">가격·할인·재고는 판매처 사정에 따라 달라질 수 있습니다.</p>
+    <p class="fineprint">© 1분 꿀팁 연구소</p>
+  </footer>
+</div>
+<noscript><p class="noscript">이 페이지의 링크 목록을 보려면 JavaScript를 켜 주세요.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "updatedAt": "2027-01-02",
+  "profile": {
+    "name": "1분 꿀팁 연구소",
+    "handle": "@1min_tiplab_kr",
+    "tagline": "생활·디지털·절약 꿀팁과 검증된 추천템/디지털 템플릿 모음",
+    "disclosure": "일부 링크는 제휴(알리익스프레스·네이버 쇼핑 커넥트 등) 활동의 일환으로, 구매 시 소정의 수수료를 제공받을 수 있습니다."
+  },
+  "featured": {
+    "cat": "diary",
+    "badge": "한정 할인",
+    "text": "Studio Soon 감성 다이어리 3종 · 1/31까지 43% 할인",
+    "cta": "보러가기"
+  },
+  "categories": [
+    { "id": "all", "label": "전체", "desc": "" },
+    { "id": "tip", "label": "🍯 꿀팁 추천템", "desc": "알리익스프레스 제휴 상품 · 카드의 ‘알리 제휴’ 배지 확인" },
+    { "id": "diary", "label": "✨ 감성 다이어리·굿노트", "desc": "Studio Soon 감성 다이어리 3종 · 1/31까지 43% 할인" },
+    { "id": "channel", "label": "🔗 채널 바로가기", "desc": "유튜브 · 틱톡 · 쓰레드" }
+  ],
+  "items": [
+    {
+      "id": "D1",
+      "cat": "diary",
+      "title": "포근한 곰돌이·토끼 파스텔 2027 위클리·데일리 다이어리",
+      "note": "Studio Soon · 크티(CTEE) 디지털 다이어리",
+      "price": { "now": "3,900원", "was": "6,900원" },
+      "chip": "1/31까지 43% 할인",
+      "url": "https://ctee.kr/item/store/150764"
+    },
+    {
+      "id": "D2",
+      "cat": "diary",
+      "title": "리본·레이스 발레코어 코켓 감성 다이어리 20쪽",
+      "note": "Studio Soon · 크티(CTEE) 디지털 다이어리",
+      "price": { "now": "3,900원", "was": "6,900원" },
+      "chip": "1/31까지 43% 할인",
+      "url": "https://ctee.kr/item/store/150745"
+    },
+    {
+      "id": "D3",
+      "cat": "diary",
+      "title": "작은 카페·디저트 일러스트 감성 다이어리 & 맛집 로그 20쪽",
+      "note": "Studio Soon · 크티(CTEE) 디지털 다이어리",
+      "price": { "now": "3,900원", "was": "6,900원" },
+      "chip": "1/31까지 43% 할인",
+      "url": "https://ctee.kr/item/store/150785"
+    },
+    {
+      "id": "S1",
+      "cat": "diary",
+      "title": "2027 정미년 신년운세 사주 리포트",
+      "note": "Studio Soon · 크티 조회수 1위",
+      "url": "https://ctee.kr/item/store/126279"
+    },
+    {
+      "id": "ST",
+      "cat": "diary",
+      "title": "Studio Soon 크티 스토어 전체 보기",
+      "note": "감성 다이어리·디지털 문구·템플릿 모음",
+      "url": "https://ctee.kr/place/soonstudio"
+    },
+    {
+      "id": "A13",
+      "cat": "tip",
+      "title": "UGREEN Hyper-Fast Scroll 무선 마우스",
+      "note": "쓰레드 16호 소개 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c4EKKolK"
+    },
+    {
+      "id": "A16",
+      "cat": "tip",
+      "title": "Li-Ning RED HARE 9 러닝화",
+      "note": "쓰레드 15호 소개 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3EUGUKU"
+    },
+    {
+      "id": "A11",
+      "cat": "tip",
+      "title": "UGREEN 200W GaN 8 in 1 데스크톱 충전 스테이션 (KR 플러그)",
+      "note": "쓰레드 14호 소개 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3ZAEyQQ"
+    },
+    {
+      "id": "A9",
+      "cat": "tip",
+      "title": "WILLED 모션 센서 수납장등 60 LED",
+      "note": "쓰레드 13호 소개 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c2z3Oadc"
+    },
+    {
+      "id": "A5",
+      "cat": "tip",
+      "title": "Vention 10000mAh 미니 보조배터리 22.5W",
+      "note": "쓰레드 소개 상품 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c4qIfrsA"
+    },
+    {
+      "id": "A6",
+      "cat": "tip",
+      "title": "Baseus Bowie MC2 AIR 오픈형 이어클립",
+      "note": "쓰레드 소개 상품 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3oduc6I"
+    },
+    {
+      "id": "A3",
+      "cat": "tip",
+      "title": "EU 데스크 코너 멀티탭",
+      "note": "쓰레드 소개 상품 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c2RjEMvX"
+    },
+    {
+      "id": "A7",
+      "cat": "tip",
+      "title": "X8 브러시리스 에어블로워",
+      "note": "쓰레드 소개 상품 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3HQpWlk"
+    },
+    {
+      "id": "A14",
+      "cat": "tip",
+      "title": "MIJIA 전동 구강세정기 업그레이드판",
+      "note": "소개 예정 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c2zWLHni"
+    },
+    {
+      "id": "A15",
+      "cat": "tip",
+      "title": "Philogeo 스마트 창문 청소 로봇",
+      "note": "소개 예정 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3qSzXNI"
+    },
+    {
+      "id": "A17",
+      "cat": "tip",
+      "title": "Relaxerly 손 마사지기",
+      "note": "소개 예정 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c41a6PlA"
+    },
+    {
+      "id": "A18",
+      "cat": "tip",
+      "title": "MOLANCANO 손난로 겸 보조배터리",
+      "note": "소개 예정 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c37G6IAG"
+    },
+    {
+      "id": "A19",
+      "cat": "tip",
+      "title": "AULA F108Pro 무선 기계식 키보드",
+      "note": "소개 예정 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3AnTHni"
+    },
+    {
+      "id": "A20",
+      "cat": "tip",
+      "title": "리큐(LIQ) 얼룩제거제 2×2.1L",
+      "note": "소개 예정 · 알리익스프레스",
+      "partner": "알리 제휴",
+      "url": "https://s.click.aliexpress.com/e/_c3jIe9Pw"
+    },
+    {
+      "id": "C1",
+      "cat": "channel",
+      "title": "유튜브 · 1분 꿀팁 연구소",
+      "note": "@1min_tiplab_kr · 유튜브 쇼츠",
+      "url": "https://www.youtube.com/@1min_tiplab_kr"
+    },
+    {
+      "id": "C2",
+      "cat": "channel",
+      "title": "틱톡 · 1분 꿀팁 연구소",
+      "note": "@1min_tiplab_kr · 틱톡",
+      "url": "https://www.tiktok.com/@1min_tiplab_kr"
+    },
+    {
+      "id": "C3",
+      "cat": "channel",
+      "title": "쓰레드 · @jangsoonyun",
+      "note": "꿀팁·추천템 이야기",
+      "url": "https://www.threads.com/@jangsoonyun"
+    }
+  ]
+}
